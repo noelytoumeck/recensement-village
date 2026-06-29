@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plateforme de recensement du village</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div>
+      <h1>Plateforme de recensement du village</h1>
+      <p>Accueil public, connexion et recensement en trois pages simples.</p>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge">Vue publique</span>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a class="nav-btn active" href="index.html">Accueil</a>
+    <a class="nav-btn" href="login.html">Connexion</a>
+    <a class="nav-btn" href="recensement.html">Recensement</a>
+    <a class="nav-btn" href="habitants.html">Habitants</a>
+  </nav>
+
+  <main class="app">
+    <section class="page active">
+      <div class="hero-card card">
+        <div class="hero-content">
+          <div>
+            <span class="eyebrow">Tableau de bord institutionnel</span>
+            <h2>Suivi centralisé du recensement du village</h2>
+            <p>Vue d’ensemble des ménages, de la population et de l’accès aux services essentiels.</p>
+          </div>
+          <a class="button-link" href="login.html">Se connecter</a>
+        </div>
+      </div>
+
+      <div id="publicStats" class="stats-grid"></div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="section-title">
+            <h3>Pyramide des âges</h3>
+            <span>Répartition par groupe d’âge</span>
+          </div>
+          <div id="agePyramid" class="age-pyramid"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <h3>Accès aux services</h3>
+            <span>État de couverture du village</span>
+          </div>
+          <div id="serviceStats" class="service-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
