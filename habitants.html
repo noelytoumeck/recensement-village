@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habitants - Plateforme de recensement</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="residents">
+  <header class="topbar">
+    <div>
+      <h1>Liste des habitants</h1>
+      <p>Vue complète de la population du village.</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="sessionBadge" class="badge">Non connecté</span>
+      <button id="logoutBtn" class="secondary hidden">Déconnexion</button>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a class="nav-btn" href="index.html">Accueil</a>
+    <a class="nav-btn" href="login.html">Connexion</a>
+    <a class="nav-btn" href="recensement.html">Recensement</a>
+    <a class="nav-btn active" href="habitants.html">Habitants</a>
+  </nav>
+
+  <main class="app">
+    <section class="page active">
+      <div class="hero-card card">
+        <div class="hero-content">
+          <div>
+            <span class="eyebrow">Répertoire village</span>
+            <h2>Liste complète des habitants</h2>
+            <p>Consultez la population enregistrée et ajoutez un nouvel habitant si vous êtes agent recenseur.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="residentActions" class="card hidden">
+        <h3>Ajouter un habitant</h3>
+        <form id="residentDirectoryForm" class="stack-form">
+          <input type="text" id="residentNom" placeholder="Nom" required />
+          <input type="text" id="residentPrenom" placeholder="Prénom" required />
+          <input type="number" id="residentAge" placeholder="Âge" min="0" max="120" required />
+          <select id="residentSexe" required>
+            <option value="">Sélectionner le sexe</option>
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+          </select>
+          <input type="text" id="residentQuartier" placeholder="Quartier" required />
+          <input type="text" id="residentTelephone" placeholder="Téléphone" />
+          <input type="text" id="residentProfession" placeholder="Profession" />
+          <div class="form-actions">
+            <button type="submit">Enregistrer l’habitant</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h3>Population enregistrée</h3>
+          <span>Liste complète des habitants du village</span>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="residentDirectorySearch" placeholder="Rechercher un habitant..." />
+        </div>
+        <div id="residentDirectoryTable" class="table-wrapper"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion - Plateforme de recensement</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="login">
+  <header class="topbar">
+    <div>
+      <h1>Connexion</h1>
+      <p>Accédez à la plateforme de recensement du village.</p>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge">Session sécurisée</span>
+    </div>
+  </header>
+
+
+  <main class="app">
+    <section class="page active">
+      <div class="auth-shell login-shell">
+        <div class="card auth-card login-card">
+          <div class="login-panel">
+            <div class="login-form-side">
+              <div class="auth-header">
+                <span class="eyebrow">Accès sécurisé</span>
+                <h2>Connexion au système</h2>
+                <p>Connectez-vous pour accéder à la plateforme de gestion du village.</p>
+              </div>
+
+              <div class="mode-switch" role="tablist" aria-label="Mode de connexion">
+                <button type="button" class="mode-btn active" data-mode="new">Nouveau compte</button>
+                <button type="button" class="mode-btn" data-mode="existing">Déjà un compte</button>
+              </div>
+
+              <form id="loginForm" class="vertical-form">
+                <p id="modeHint" class="mode-hint">Créez un nouveau profil avec votre nom, votre email et votre mot de passe.</p>
+                <label>
+                  <span>Nom complet</span>
+                  <input type="text" id="fullName" placeholder="Entrez votre nom complet" required />
+                </label>
+                <div id="extraFields">
+                  <label>
+                    <span>Sexe</span>
+                    <select id="sex" required>
+                      <option value="">Sélectionner</option>
+                      <option value="Homme">Homme</option>
+                      <option value="Femme">Femme</option>
+                      <option value="Autre">Autre</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>Profil</span>
+                    <select id="profile" required>
+                      <option value="">Sélectionner le profil</option>
+                      <option value="agent">Agent recenseur</option>
+                      <option value="lecteur">Lecteur</option>
+                      <option value="habitant">Habitant</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>Adresse email</span>
+                  <input type="email" id="email" placeholder="nom@village.com" required />
+                </label>
+                <label>
+                  <span>Mot de passe</span>
+                  <input type="password" id="password" placeholder="Entrez votre mot de passe" required />
+                </label>
+                <button type="submit">Se connecter</button>
+              </form>
+            </div>
+
+            <div class="login-info-side">
+              <div class="login-badge">Plateforme institutionnelle</div>
+              <h3>Gestion sécurisée du recensement</h3>
+              <p>Cette interface permet aux responsables du village d’accéder aux données de recensement avec clarté, sécurité et organisation.</p>
+              <ul>
+                <li>Accès réservé selon le profil</li>
+                <li>Suivi des habitants et ménages</li>
+                <li>Gestion simplifiée et professionnelle</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
