@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recensement - Plateforme de recensement</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="recensement">
+  <header class="topbar">
+    <div>
+      <h1>Recensement du village</h1>
+      <p>Enregistrement des ménages et des habitants.</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="sessionBadge" class="badge">Non connecté</span>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <a class="nav-btn" href="index.html">Accueil</a>
+    <a class="nav-btn" href="login.html">Connexion</a>
+    <a class="nav-btn active" href="recensement.html">Recensement</a>
+    <a class="nav-btn" href="habitants.html">Habitants</a>
+  </nav>
+
+  <main class="app">
+    <section class="page active">
+      <div class="card hero-card">
+        <div class="hero-content">
+          <div>
+            <span class="eyebrow">Espace de travail</span>
+            <h2 id="welcomeText">Bienvenue sur la plateforme de recensement.</h2>
+            <p>Vous pouvez enregistrer les ménages, ajouter les membres et gérer la liste des habitants.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="dashboardSummary" class="stats-grid"></div>
+
+      <div id="maritalStatusCard" class="card hidden">
+        <h3>Validation de votre statut matrimonial</h3>
+        <p class="hint">L’accès à la fiche de ménage et à la fiche individuelle est réservé aux habitants déjà marié(e)s.</p>
+        <label>
+          <span>Statut matrimonial</span>
+          <select id="maritalStatus">
+            <option value="">Sélectionner</option>
+            <option value="Marié(e)">Marié(e)</option>
+            <option value="Célibataire">Célibataire</option>
+            <option value="Divorcé(e)">Divorcé(e)</option>
+            <option value="Veuf(ve)">Veuf(ve)</option>
+          </select>
+        </label>
+        <p id="maritalRestrictionMessage" class="hint hidden">Vous ne pouvez pas encore remplir les fiches tant que votre statut matrimonial n’est pas validé comme marié(e).</p>
+      </div>
+
+      <div class="card">
+        <h3>Fiche de ménage</h3>
+        <form id="householdForm">
+          <input type="text" id="householdCode" placeholder="Code ménage" required />
+          <input type="text" id="headName" placeholder="Nom du chef de ménage" required />
+          <input type="text" id="address" placeholder="Adresse / quartier" required />
+          <select id="waterAccess">
+            <option value="Oui">Eau : Oui</option>
+            <option value="Non">Eau : Non</option>
+          </select>
+          <select id="electricityAccess">
+            <option value="Oui">Électricité : Oui</option>
+            <option value="Non">Électricité : Non</option>
+          </select>
+          <select id="householdType">
+            <option value="Urbain">Urbain</option>
+            <option value="Rural">Rural</option>
+          </select>
+          <input type="text" id="phoneNumber" placeholder="Téléphone" />
+          <button type="submit">Enregistrer le ménage</button>
+        </form>
+      </div>
+
+      <div id="residentAddCard" class="card hidden">
+        <h3>Formulaire d’ajout / modification</h3>
+        <form id="residentForm" class="stack-form">
+          <input type="text" id="residentNom" placeholder="Nom" required />
+          <input type="text" id="residentPrenom" placeholder="Prénom" required />
+          <input type="number" id="residentAge" placeholder="Âge" min="0" max="120" required />
+          <select id="residentSexe" required>
+            <option value="">Sélectionner le sexe</option>
+            <option value="Homme">Homme</option>
+            <option value="Femme">Femme</option>
+          </select>
+          <input type="text" id="residentQuartier" placeholder="Quartier" required />
+          <input type="text" id="residentTelephone" placeholder="Téléphone" />
+          <input type="text" id="residentProfession" placeholder="Profession" />
+          <div class="form-actions">
+            <button type="submit" id="residentSubmitBtn">Enregistrer l’habitant</button>
+            <button type="button" id="cancelResidentEdit" class="secondary">Annuler</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Liste des ménages enregistrés</h3>
+        <div id="householdTable" class="table-wrapper"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
